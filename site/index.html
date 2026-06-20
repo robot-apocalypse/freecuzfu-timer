@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Timer">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --accent: #fb923c;
+    }
+  </style>
+  <title>Timer — FreeCuzFU</title>
+</head>
+<body>
+
+  <a href="https://freecuzfu.com" class="back-link">← FreeCuzFU</a>
+  <button id="install-btn" aria-label="Install app" hidden>↓ Install</button>
+
+  <div id="app">
+    <nav id="mode-nav">
+      <button class="mode-btn active" data-mode="simple">Simple</button>
+      <button class="mode-btn" data-mode="interval">Interval</button>
+    </nav>
+
+    <div id="display">
+      <div id="phase-label"></div>
+      <div id="round-counter"></div>
+      <div id="time-display">0:00</div>
+    </div>
+
+    <div id="simple-settings">
+      <div class="duration-row">
+        <button class="adj-btn" data-delta="-60">−1m</button>
+        <button class="adj-btn" data-delta="-10">−10s</button>
+        <input id="simple-input" type="text" inputmode="numeric" maxlength="5" value="5:00">
+        <button class="adj-btn" data-delta="10">+10s</button>
+        <button class="adj-btn" data-delta="60">+1m</button>
+      </div>
+    </div>
+
+    <div id="interval-settings" hidden>
+      <div class="setting-row">
+        <label>Rounds</label>
+        <input id="rounds-input" type="number" min="1" max="99" value="3">
+      </div>
+      <div class="setting-row">
+        <label>Work</label>
+        <input id="work-input" type="text" inputmode="numeric" maxlength="5" value="0:40">
+      </div>
+      <div class="setting-row">
+        <label>Rest</label>
+        <input id="rest-input" type="text" inputmode="numeric" maxlength="5" value="0:20">
+      </div>
+      <div class="setting-row">
+        <label>Start Delay (sec)</label>
+        <input id="delay-input" type="number" min="0" max="60" value="5">
+      </div>
+      <div class="setting-row">
+        <label>Skip last rest</label>
+        <input id="skip-rest" type="checkbox" checked>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="start-btn">Start</button>
+      <button id="reset-btn">Reset</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
